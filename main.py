@@ -1,17 +1,13 @@
-"""One-Liner Laughs entry: writes a single funny line to /output/entry.txt."""
-
 import os
 
-LINE = (
-    "My supermarket rearranged the aisles again, so my weekly shop is now "
-    "an escape room where the prize is finding the rice."
-)
+LINE = "Procrastination is trusting your future self with a deadline, even though he has never once earned that trust."
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
